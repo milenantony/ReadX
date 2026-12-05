@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+body {
+  @apply bg-slate-50 text-slate-950;
+}
+
+:focus-visible {
+  outline: 2px solid #0f172a;
+  outline-offset: 3px;
+}

@@ -1,0 +1,9 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+.readx-local/
+playwright-report/
+test-results/
