@@ -1,6 +1,6 @@
 from datetime import date, datetime
 
-from sqlalchemy import JSON, CheckConstraint, Date, DateTime, ForeignKey, Index, String, Text, UniqueConstraint, func, true
+from sqlalchemy import JSON, BigInteger, CheckConstraint, Date, DateTime, ForeignKey, Index, String, Text, UniqueConstraint, func, true
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 class Base(DeclarativeBase):
@@ -40,6 +40,7 @@ class Article(Base):
     canonical_url: Mapped[str] = mapped_column(String(2048), unique=True)
     published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), index=True)
     feed_text: Mapped[str | None] = mapped_column(Text)
+    feed_assets: Mapped[dict | None] = mapped_column(JSON(none_as_null=True))
 
 class Tag(Base):
     __tablename__ = "tags"
@@ -100,3 +101,11 @@ class AuthThrottle(Base):
     bucket: Mapped[str] = mapped_column(String(80), primary_key=True)
     window_start: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
     attempts: Mapped[int]
+
+
+class DiscoveryEntry(Base):
+    __tablename__ = "discovery_entries"
+
+    kind: Mapped[str] = mapped_column(String(8), primary_key=True)
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    payload: Mapped[dict] = mapped_column(JSON)

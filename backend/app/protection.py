@@ -38,7 +38,7 @@ async def protect_requests(request: Request, call_next):
     if settings.app_env == "production":
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
-            "img-src 'self' data:; connect-src 'self'; base-uri 'none'; "
+            "img-src 'self' data: https://kubernetes.io; connect-src 'self'; base-uri 'none'; "
             "object-src 'none'; frame-ancestors 'none'; form-action 'self'"
         )
         response.headers["Strict-Transport-Security"] = "max-age=31536000"

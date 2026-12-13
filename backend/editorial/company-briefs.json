@@ -1,0 +1,30 @@
+[
+  {
+    "title": "NVIDIA reinstates Jensen Huang as CEO after November resignation",
+    "published_at": "2026-11-23T00:00:00Z",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nvda-20261122.htm",
+    "text": "## What happened\n\nNVIDIA’s November 23 filing says the board reinstated Jensen Huang as president, CEO, and a director on November 22. Colette Kress returned to serving solely as executive vice president and chief financial officer after filling in as interim CEO.\n\n## What NVIDIA disclosed about the resignation\n\nNVIDIA reported that Huang stepped down on November 11 and that the board appointed Kress as interim CEO while it searched for a successor. The departure filing and accompanying announcement gave no reason for Huang’s decision. The later filing confirms his return and gives no explanation for the reversal.\n\n## Why it matters\n\nReaders who saw the original resignation headline should know that it no longer describes NVIDIA’s leadership. The filings concern who is running the company. A change to the product roadmap would require a separate announcement.",
+    "references": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm",
+        "label": "Original departure filing"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvidiaannouncesceotransiti.htm",
+        "label": "NVIDIA’s transition announcement"
+      }
+    ]
+  },
+  {
+    "title": "Tesla and SpaceX end combination talks after failing to agree on terms",
+    "published_at": "2026-12-07T00:00:00Z",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026077532/tsla-20261207.htm",
+    "text": "## What happened\n\nTesla said in a December 7 SEC filing that it and SpaceX stopped negotiations over a potential business combination. Their special committees had been exploring a closer relationship, but they could not agree on terms, including valuation.\n\n## What changes now\n\nTesla said it dissolved its committee and ended its advisers’ engagements. The filing covers the proposed combination and does not describe any change to the companies’ product plans or existing collaborations.\n\n## Why it matters\n\nThe filing confirms that these negotiations ended without a deal. Readers can use it to distinguish the companies’ formal decision from speculation about future arrangements.",
+    "references": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026077532/0001628280-26-077532-index.htm",
+        "label": "SEC filing record"
+      }
+    ]
+  }
+]

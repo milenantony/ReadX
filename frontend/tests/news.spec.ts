@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("browse imported news, change the page, and filter by publisher", async ({ page }) => {
   test.skip(!process.env.READX_TEST_LIVE_NEWS, "Requires a database populated by the RSS import.");
-  await page.goto("/");
+  await page.goto("/news");
   const news = page.getByRole("region", { name: "Technology news" });
   const articles = news.getByRole("article");
   await expect(articles.first()).toBeVisible();

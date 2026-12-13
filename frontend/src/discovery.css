@@ -1,0 +1,112 @@
+.ui-button {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: .55rem .95rem;
+  border: 1px solid var(--color-slate-400);
+  border-radius: .45rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.ui-button:hover:enabled { background: var(--tint); }
+
+.ui-button-primary,
+.ui-button[aria-pressed="true"] {
+  border-color: var(--masthead);
+  background: var(--masthead);
+  color: var(--masthead-text);
+}
+
+.ui-button-primary:hover:enabled,
+.ui-button[aria-pressed="true"]:hover:enabled {
+  border-color: var(--link);
+  background: var(--link);
+}
+
+.discovery-page {
+  display: grid;
+  align-content: start;
+  gap: 1.4rem;
+  max-inline-size: var(--frame);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.discovery-toolbar,
+.news-feed .feed-controls {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(.9rem, 2.5vw, 1.4rem);
+  border: 1px solid var(--rule);
+  border-radius: .85rem;
+  background: var(--tint);
+}
+
+.discovery-toolbar label,
+.news-feed .feed-controls label {
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.discovery-toolbar input,
+.discovery-toolbar select,
+.news-feed .feed-controls input,
+.news-feed .feed-controls select {
+  display: block;
+  inline-size: 100%;
+  margin-block-start: .35rem;
+  padding: .55rem .65rem;
+  border: 1px solid var(--color-slate-400);
+  border-radius: .4rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.discovery-toolbar input { max-inline-size: 30rem; }
+.trend-toolbar { grid-template-columns: repeat(2, minmax(0, 15rem)); }
+
+.catalog-section h2,
+.trend-history h2 {
+  margin-block-end: .65rem;
+  font: 400 clamp(1.8rem, 3.8vw, 2.5rem)/1.14 var(--headline);
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: .45rem 1rem;
+}
+
+.catalog-grid a {
+  display: flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  padding: .55rem .65rem;
+  border-block-end: 1px solid var(--rule);
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.catalog-grid a:hover { background: var(--tint); color: var(--link); }
+
+.trend-table { font-variant-numeric: tabular-nums; }
+.trend-table th { font-size: .83rem; }
+.trend-table .trend-selected { background: var(--ground); }
+.trend-table .ui-button { min-block-size: 2.75rem; text-align: start; }
+.trend-table td:not(:first-child) { white-space: nowrap; }
+.trend-bar { background: var(--link); }
+.trend-date { color: var(--muted); font-size: .9rem; }
+
+@media (max-width: 34rem) {
+  .trend-table .ui-button { padding-inline: .45rem; }
+  .trend-table td, .trend-table th { padding-inline: .35rem; }
+}

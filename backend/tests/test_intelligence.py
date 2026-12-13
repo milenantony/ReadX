@@ -40,6 +40,8 @@ def test_enrichment_caches_and_retries(monkeypatch):
         assert "responseJsonSchema" in request.content.decode()
         if calls == 1:
             return httpx.Response(429)
+        if calls == 2:
+            return httpx.Response(503)
         return httpx.Response(200, json={"candidates": [{"finishReason": "STOP", "content": {"parts": [{
             "text": '{"summary":"The release changes how deployments are managed.",'
             '"explanation":"The new deployment workflow is described in the release.",'
@@ -57,7 +59,7 @@ def test_enrichment_caches_and_retries(monkeypatch):
             with Session(engine) as db, db.begin():
                 db.get(ArticleEnrichment, article_id).next_attempt_at = datetime.now(timezone.utc) - timedelta(minutes=1)
             assert enrich_articles(provider)["gemini"] == 1
-            assert enrich_articles(provider)["gemini"] == 0 and calls == 2
+            assert enrich_articles(provider)["gemini"] == 0 and calls == 3
             saved = browser.get(f"/api/articles/{article_id}").json()["enrichment"]
             assert saved["provider"] == "gemini"
             assert saved["technologies"] == ["Kubernetes"]

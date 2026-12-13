@@ -89,14 +89,14 @@ export function BookmarksPage() {
 
   return (
     <main id="main-content" className="mx-auto max-w-4xl space-y-4 px-4 py-6 sm:px-6">
-      <h1 className="text-2xl font-semibold">Bookmarks</h1>
+      <div className="page-banner"><h1>Bookmarks</h1></div>
       {state === "loading" && <p role="status">Loading bookmarks…</p>}
       {state === "signed-out" && <p><a className="underline" href="/account?next=/bookmarks">Sign in</a> to see your bookmarks.</p>}
       {state === "error" && <p role="alert">Could not load bookmarks. <button className="underline" onClick={() => setAttempt(attempt + 1)}>Try again</button></p>}
       {removeError && <p role="alert">Could not remove the bookmark.</p>}
       {state === "ready" && result && (
         <>
-          {result.items.length === 0 && <p>No bookmarks yet. <a className="underline" href="/">Browse news</a> to save an article.</p>}
+          {result.items.length === 0 && <p>No bookmarks yet. <a className="underline" href="/news">Browse news</a> to save an article.</p>}
           <ArticleList articles={result.items} action={(article) => (
             <button className="text-sm underline" disabled={removing !== null} onClick={() => remove(article.id)}>
               Remove bookmark<span className="sr-only"> for {article.title}</span>

@@ -34,7 +34,7 @@ export function NewsFeed({ signedIn }: { signedIn: boolean }) {
     const request = new AbortController();
     setSourceError(false);
     Promise.all([
-      readJson<Source[]>("/api/sources", request.signal),
+      readJson<Source[]>("/api/sources?readable=true", request.signal),
       readJson<Tag[]>("/api/tags", request.signal),
     ]).then(([publishers, catalog]) => { setSources(publishers); setTags(catalog); })
       .catch(() => { if (!request.signal.aborted) setSourceError(true); });
@@ -54,8 +54,9 @@ export function NewsFeed({ signedIn }: { signedIn: boolean }) {
       if (page === 1) saved.delete("page");
       if (sort === "newest") saved.delete("sort");
       const search = saved.toString();
-      window.history.replaceState(null, "", search ? `/?${search}` : "/");
+      window.history.replaceState(null, "", search ? `/news?${search}` : "/news");
     }
+    params.set("readable", "true");
     setLoading(true);
     setError(false);
     const path = personal ? "/api/me/feed" : "/api/articles";
@@ -76,11 +77,15 @@ export function NewsFeed({ signedIn }: { signedIn: boolean }) {
   ];
 
   return (
-    <section aria-labelledby="news-heading" className="space-y-4">
-      <h2 id="news-heading" className="text-xl font-semibold">Technology news</h2>
+    <section aria-labelledby="news-heading" className="news-feed">
+      <div className="page-banner">
+        <h1>News feed</h1>
+        <p>Read technology news, release notes, and source-backed briefs in ReadX.</p>
+        <a className="brief-link" href="/news?source=readx-briefs">Company briefs <span aria-hidden="true">→</span></a>
+      </div>
       {signedIn && <div className="flex gap-2" role="group" aria-label="News views">
         {[false, true].map((value) => (
-          <button key={String(value)} className="rounded border border-slate-400 px-3 py-2 aria-pressed:bg-slate-900 aria-pressed:text-white"
+          <button key={String(value)} className="ui-button"
             aria-pressed={personal === value} onClick={() => { setPersonal(value); setPage(1); }}>
             {value ? "For you" : "All news"}
           </button>
@@ -90,24 +95,24 @@ export function NewsFeed({ signedIn }: { signedIn: boolean }) {
         setPage(1);
         setSavedVersion((version) => version + 1);
       }} /> : (
-        <div className="space-y-3">
+        <div className="feed-controls">
           <form role="search" className="flex flex-wrap items-end gap-2" onSubmit={(event) => {
             event.preventDefault();
             setQuery(searchInput.trim());
             setPage(1);
           }}>
-            <label className="min-w-48 flex-1 text-sm font-medium">Search news
+            <label className="min-w-0 grow basis-52 text-sm font-medium">Search news
               <input type="search" maxLength={120} value={searchInput} onChange={(event) => setSearchInput(event.target.value)}
-                className="mt-1 block w-full rounded-md border border-slate-400 bg-white p-2 text-base" />
+                className="mt-1 block w-full rounded-md border border-slate-400 bg-surface p-2 text-base" />
             </label>
-            <button className="rounded-md bg-slate-900 px-4 py-2 text-white">Search</button>
-            {query && <button type="button" className="rounded-md border border-slate-400 px-3 py-2"
+            <button className="ui-button ui-button-primary">Search</button>
+            {query && <button type="button" className="ui-button"
               onClick={() => { setSearchInput(""); setQuery(""); setPage(1); }}>Clear search</button>}
           </form>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {filters.map(({ label, initial, value, set, options }) => (
             <label className="min-w-0 text-sm font-medium" key={label}>{label}
-              <select className="mt-1 block w-full rounded-md border border-slate-400 bg-white px-2 py-2 text-base"
+              <select className="mt-1 block w-full rounded-md border border-slate-400 bg-surface px-2 py-2 text-base"
                 value={value} onChange={(event) => { set(event.target.value); setPage(1); }}>
                 {initial && <option value="">{initial}</option>}
                 {options.map(({ slug, name }) => <option key={slug} value={slug}>{name}</option>)}
@@ -123,12 +128,15 @@ export function NewsFeed({ signedIn }: { signedIn: boolean }) {
           <button className="underline" onClick={() => setAttempt(attempt + 1)}>Try again</button>
         </div>
       )}
-      <div aria-busy={loading}>
+      <div className="feed-results" aria-busy={loading}>
+        <h2 id="news-heading" className="results-heading">Technology news</h2>
         {loading && <p>Loading news…</p>}
         {!loading && !error && result && (
           <>
-            {result.items.length === 0 && <p>{personal ? "No matching articles. Follow more topics or technologies to see updates." : "No articles found."}</p>}
-            <ArticleList articles={result.items} />
+            {result.items.length === 0 && <p>{personal ? "No matching articles. Follow more topics or technologies to see updates." : "No articles found. Try a different search or filter."}</p>}
+            <ArticleList articles={result.items} editorial lead={
+              !personal && page === 1 && sort === "newest" && !query && !source && !topic && !technology
+            } />
             <Pagination page={result.page} hasNext={result.has_next} onChange={setPage} label="News pagination" />
           </>
         )}

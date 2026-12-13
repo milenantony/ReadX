@@ -1,0 +1,154 @@
+/* Shared editorial surfaces */
+:root {
+  --panel-edge: #9cabbd;
+  --panel-radius: .85rem;
+}
+
+.site-footer { border-block-start: 3px solid var(--mint); }
+.site-footer h2 { color: var(--mint); }
+.site-footer .footer-copyright { border-block-start-color: var(--color-slate-400); }
+.site-nav-link[aria-current="page"] { font-weight: 750; }
+.story-tag { display: inline-block; }
+a.story-tag:hover { text-decoration: underline; }
+a.ui-button { text-decoration: none; }
+a.ui-button:hover { background: var(--tint); }
+
+.news-feed .brief-link,
+.discovery-back {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  gap: .6rem;
+  color: var(--link);
+  font-weight: 700;
+}
+
+.news-feed .brief-link:hover,
+.discovery-back:hover { text-decoration: underline; }
+
+.story-preview {
+  max-inline-size: 64ch;
+  color: var(--muted);
+  line-height: 1.55;
+  font-size: .93rem;
+}
+
+.editorial-lead .story-preview { color: var(--masthead-text); }
+
+.explore-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem 1.25rem;
+  border-block-end: 1px solid var(--rule);
+}
+
+.explore-nav a {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  padding-inline: .15rem;
+  border-block-end: 2px solid transparent;
+  color: var(--muted);
+  font-size: .92rem;
+  font-weight: 650;
+}
+
+.explore-nav a:is(:hover, [aria-current="page"]) {
+  border-block-end-color: var(--link);
+  color: var(--ink);
+}
+
+.discovery-edition .discovery-toolbar select { max-inline-size: 22rem; }
+.catalog-label { color: var(--muted); font-size: .9rem; }
+
+.discovery-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(1rem, 4vw, 2.5rem);
+  border-block-start: 1px solid var(--rule);
+}
+
+.discovery-list li {
+  display: grid;
+  align-content: start;
+  gap: .55rem;
+  padding-block: 1.2rem;
+  border-block-end: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+
+.discovery-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem 1rem;
+  color: var(--muted);
+  font-size: .88rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.discovery-list h2 {
+  font: 400 clamp(1.6rem, 3vw, 2.15rem)/1.1 var(--headline);
+  letter-spacing: -.015em;
+}
+
+.discovery-list h2 a:hover { text-decoration: underline; text-underline-offset: .16em; }
+.discovery-list p { color: var(--muted); }
+
+.discovery-detail {
+  display: grid;
+  gap: 1.15rem;
+  padding: clamp(1.1rem, 4vw, 2.75rem);
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--panel-radius);
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+
+.discovery-detail h1 {
+  font: 400 clamp(2.1rem, 5vw, 4.4rem)/1.02 var(--headline);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.discovery-detail h2 { font-weight: 700; }
+.discovery-lead { max-inline-size: 70ch; font-size: 1.1rem; line-height: 1.6; }
+.discovery-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: .85rem 1.2rem;
+  padding-block: 1rem;
+  border-block: 1px solid var(--rule);
+}
+
+.discovery-facts dt { color: var(--muted); font-size: .86rem; }
+.discovery-facts dd { font-weight: 700; font-variant-numeric: tabular-nums; }
+.discovery-source { display: flex; flex-wrap: wrap; align-items: baseline; gap: .55rem 1.15rem; }
+.discovery-source a { color: var(--link); text-decoration: underline; text-underline-offset: .2em; }
+.discovery-status { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+
+.feed-controls, .discovery-toolbar, .reader-story, .account-panel {
+  border-color: var(--panel-edge);
+  border-radius: var(--panel-radius);
+}
+.account-panel { border-radius: 0 var(--panel-radius) var(--panel-radius) 0; }
+
+@media (max-width: 44rem) {
+  .discovery-list { grid-template-columns: minmax(0, 1fr); }
+  .account-panel { border-radius: 0 0 var(--panel-radius) var(--panel-radius); }
+}
+
+
+
+.blog-sources {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .75rem 1.3rem;
+}
+.blog-sources li {
+  padding-block: .85rem;
+  border-block-start: 1px solid var(--rule);
+}
+.blog-sources a { font-weight: 700; }
+.blog-sources a:hover { text-decoration: underline; }
+.blog-sources p { margin-block-start: .35rem; color: var(--muted); }

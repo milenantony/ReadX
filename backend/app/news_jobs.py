@@ -1,9 +1,11 @@
 import argparse
 import logging
+from pathlib import Path
 from datetime import datetime, timezone
 
 from apscheduler.schedulers.blocking import BlockingScheduler
 
+from .briefs import publish_briefs
 from .news_ingest import add_linkedin_story, backfill_tags, run_import, seed_sources
 from .enrichment import run_enrichment
 from .trends import refresh_trends
@@ -24,6 +26,7 @@ def scheduled_update() -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description="ReadX RSS collection")
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--publish-briefs", type=Path, metavar="FILE", help="Publish reviewed briefs from JSON")
     mode.add_argument("--source", metavar="SLUG", help="Import one enabled source")
     mode.add_argument("--schedule", action="store_true", help="Run once at startup and then periodically")
     mode.add_argument("--backfill-tags", action="store_true", help="Reclassify existing articles")
@@ -42,6 +45,9 @@ def main() -> int:
         parser.error("--limit requires --enrich and a value between 1 and 50")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
+    if args.publish_briefs:
+        print(f"Published {publish_briefs(args.publish_briefs)} briefs")
+        return 0
     seed_sources()
     if args.update_once:
         return scheduled_update()

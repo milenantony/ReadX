@@ -11,8 +11,8 @@ test("opens coverage rankings and renders the selected daily history", async ({ 
   await page.route("**/api/trends/kubernetes?**", (route) => route.fulfill({
     json: { slug: item.slug, name: item.name, days: [{ day: "2026-12-04", articles: 3, publishers: 2 }] },
   }));
-  await page.goto("/");
-  await page.getByRole("link", { name: "Tech trends" }).click();
+  await page.goto("/news");
+  await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Tech trends" }).click();
   await expect(page.getByRole("heading", { name: "Tech trends" })).toBeVisible();
   await expect(page.getByRole("table", { name: "Coverage rankings" })).toContainText("rising (+200%)");
   await page.getByRole("button", { name: "Kubernetes", exact: true }).click();
