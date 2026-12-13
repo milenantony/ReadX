@@ -18,4 +18,4 @@ ReadX helps developers and computer science students keep up with the technology
 
 **Current milestone:** Days 61–70 cover the local production rehearsal. ReadX has a searchable news feed, an Explore catalog, account preferences, bookmarks, cached article enrichment, and a coverage dashboard. The release stays local by choice. Live Gemini generation requires a configured credential.
 
-See the [main README](../README.md) for local startup and test commands.
+See the [main README](../README.md) for local startup. See [local development](local-development.md) for WSL, tests, and publishing briefs.
