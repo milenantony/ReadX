@@ -1,0 +1,68 @@
+.reader-media {
+  display: grid;
+  gap: .85rem;
+}
+
+.reader-media img {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: 36rem;
+  object-fit: contain;
+  border-radius: .4rem;
+}
+
+.reader-reference ul {
+  display: grid;
+  gap: .5rem;
+}
+
+.reader-reference a {
+  color: var(--link);
+  text-underline-offset: .2em;
+}
+
+.reader-summary[hidden] { display: none; }
+
+.reader-prose {
+  max-inline-size: 68ch;
+  line-height: 1.7;
+}
+
+.reader-prose > * + * { margin-block-start: 1em; }
+.reader-prose p { white-space: pre-line; }
+.reader-prose h3 {
+  margin-block-start: 1.55em;
+  font-size: 1.14rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.reader-prose pre {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  padding: .85rem 1rem;
+  border-radius: .4rem;
+  background: var(--tint);
+  font-size: .88rem;
+  line-height: 1.55;
+}
+
+main.reader-page { max-inline-size: 76rem; }
+.reader-story .reader-content { gap: 1rem; }
+.reader-story .reader-content,
+.reader-story .reader-summary {
+  min-inline-size: 0;
+}
+.reader-story :is(.reader-content, .reader-summary) .reader-prose,
+.reader-story :is(.reader-content, .reader-summary) .reader-prose p {
+  max-inline-size: 82ch;
+}
+.reader-summary-retry { justify-self: start; }
+
+.reader-image-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: .75rem;
+  align-items: start;
+}
+
+.reader-image-grid img { inline-size: 100%; }

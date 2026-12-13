@@ -1,0 +1,103 @@
+.account-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-content: start;
+  max-inline-size: var(--frame);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.account-side {
+  padding: 0;
+  display: grid;
+  grid-template-rows: minmax(19rem, 1fr) auto;
+  overflow: hidden;
+  border-radius: .85rem 0 0 .85rem;
+  background: var(--masthead);
+  color: var(--masthead-text);
+}
+
+.account-images {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  gap: 3px;
+  min-block-size: 0;
+}
+
+.account-images img {
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  object-fit: cover;
+  object-position: 53% center;
+}
+
+.account-side p {
+  max-inline-size: 22ch;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  font: 400 clamp(1.55rem, 3vw, 2.5rem)/1.1 var(--headline);
+}
+
+.account-panel {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 5vw, 3.5rem);
+  border: 1px solid var(--rule);
+  border-radius: 0 .85rem .85rem 0;
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+
+.account-panel h1 {
+  font: 400 clamp(2.75rem, 5vw, 4rem)/1 var(--headline);
+  letter-spacing: -.025em;
+}
+
+.account-form {
+  display: grid;
+  gap: 1rem;
+  inline-size: 100%;
+}
+
+.account-form label {
+  display: grid;
+  gap: .35rem;
+  font-weight: 600;
+}
+
+.account-form input {
+  min-inline-size: 0;
+  padding: .55rem .7rem;
+  border: 1px solid var(--color-slate-400);
+  border-radius: .4rem;
+  background: var(--ground);
+  font-weight: 400;
+}
+
+.account-submit {
+  padding-inline: 1.25rem;
+  border-radius: .4rem;
+  background: var(--masthead);
+  color: var(--masthead-text);
+  font-weight: 700;
+}
+
+.account-submit:hover:enabled { background: var(--link); }
+
+.account-panel [role="alert"] {
+  padding: .65rem .85rem;
+  background: var(--tint);
+  font-weight: 600;
+}
+
+@media (max-width: 44rem) {
+  .account-page { grid-template-columns: minmax(0, 1fr); }
+  .account-side {
+    grid-template-rows: clamp(7rem, 26vw, 12rem);
+    border-radius: .85rem .85rem 0 0;
+  }
+  .account-side p { display: none; }
+  .account-panel { border-radius: 0 0 .85rem .85rem; }
+}

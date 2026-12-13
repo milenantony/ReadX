@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 test("explore, search, save, revisit, and remove an article", async ({ page }) => {
   test.skip(!process.env.READX_TEST_LIVE_NEWS, "Requires seeded RSS articles in a separate test database.");
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+  await page.goto("/news");
   await page.getByRole("link", { name: "Explore", exact: true }).click();
   await page.getByRole("searchbox", { name: "Find a technology or topic" }).fill("OpenAI");
   await page.getByRole("link", { name: "OpenAI", exact: true }).click();

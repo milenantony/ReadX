@@ -34,7 +34,7 @@ export function Preferences({ tags, onSaved }: { tags: Tag[]; onSaved: () => voi
   }
 
   return (
-    <details className="rounded-md border border-slate-300 bg-white p-4">
+    <details className="rounded-md border border-slate-300 bg-surface p-4">
       <summary className="cursor-pointer font-medium">Follow topics and technologies</summary>
       {status === "loading" && <p>Loading preferences…</p>}
       {status === "load-error" && (

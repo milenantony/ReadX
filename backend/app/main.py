@@ -12,6 +12,7 @@ from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .db import settings
+from .discover_api import router as discover_router
 from .models import LoginSession, User
 from .news_api import router as news_router
 from .sessions import CookieToken, Db, SignedInUser, token_hash
@@ -27,6 +28,7 @@ if production:
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=[urlsplit(settings.public_origin).hostname])
 app.middleware("http")(protect_requests)
 app.include_router(news_router)
+app.include_router(discover_router)
 app.include_router(trend_router)
 passwords = PasswordHash.recommended()
 dummy_hash = passwords.hash(token_urlsafe())
@@ -107,6 +109,9 @@ if settings.frontend_dist:
     if not (bundle / "index.html").is_file():
         raise RuntimeError("FRONTEND_DIST must point to the built ReadX frontend")
     app.mount("/assets", StaticFiles(directory=bundle / "assets"), name="frontend-assets")
+
+    if (bundle / "licenses").is_dir():
+        app.mount("/licenses", StaticFiles(directory=bundle / "licenses"), name="frontend-licenses")
 
     @app.get("/{path:path}", include_in_schema=False)
     def frontend(path: str):

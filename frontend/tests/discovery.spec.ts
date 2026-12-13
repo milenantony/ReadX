@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 test("discover news and keep personalized preferences across reload", async ({ page }) => {
   test.skip(!process.env.READX_TEST_LIVE_NEWS, "Requires seeded and tagged news in a test database.");
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+  await page.goto("/news");
   const news = page.getByRole("region", { name: "Technology news" });
   const articles = news.getByRole("article");
   await news.getByLabel("Topic").selectOption("incidents");
@@ -18,7 +18,7 @@ test("discover news and keep personalized preferences across reload", async ({ p
 
   const email = `${randomUUID()}@example.com`;
   const password = "ReadX-personalization-test";
-  await page.getByRole("link", { name: "Account", exact: true }).click();
+  await page.getByRole("link", { name: "Sign in", exact: true }).click();
   await page.getByRole("button", { name: "Create an account" }).click();
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password").fill(password);
@@ -27,7 +27,7 @@ test("discover news and keep personalized preferences across reload", async ({ p
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Password").fill(password);
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Your account" })).toBeVisible();
+  await expect(page.getByRole("banner").getByRole("button", { name: "Sign out" })).toBeVisible();
   await page.getByRole("link", { name: "News", exact: true }).click();
 
   await page.setViewportSize({ width: 1280, height: 800 });
@@ -54,7 +54,7 @@ test("news feed retries a failed load and shows an empty result", async ({ page 
       await route.fulfill({ json: { items: [], page: 1, has_next: false } });
     }
   });
-  await page.goto("/");
+  await page.goto("/news");
   const news = page.getByRole("region", { name: "Technology news" });
   await expect(news.getByRole("alert")).toHaveText("Could not load the news feed.");
   shouldFail = false;

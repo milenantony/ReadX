@@ -10,7 +10,8 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from .db import engine
-from .feed_text import publisher_feed_text
+from .enrichment import LICENSED_INPUTS
+from .feed_text import INCIDENT_HOSTS, publisher_feed_content
 from .models import Article, NewsSource
 from .tagging import add_article_tags, seed_tags, tag_ids
 
@@ -149,10 +150,11 @@ def article_row(entry, source: NewsSource, base_url: str) -> dict | None:
         published_at = datetime.fromtimestamp(timegm(parsed_date), timezone.utc) if parsed_date else None
     except (ValueError, OverflowError, OSError):
         published_at = None
+    feed_text, feed_assets = publisher_feed_content(entry, source.slug, original)
     return {
         "source_id": source.id, "title": title, "original_url": original,
         "canonical_url": canonical, "published_at": published_at,
-        "feed_text": publisher_feed_text(entry, source.slug, original),
+        "feed_text": feed_text, "feed_assets": feed_assets,
     }
 
 def import_source(client: httpx.Client, source: NewsSource) -> int:
@@ -182,9 +184,25 @@ def import_source(client: httpx.Client, source: NewsSource) -> int:
                     update(article_table).where(
                         article_table.c.source_id == source.id,
                         article_table.c.canonical_url == bindparam("article_url"),
-                        article_table.c.feed_text.is_(None),
+                        article_table.c.feed_text.is_distinct_from(bindparam("article_text"))
+                        if source.slug in (INCIDENT_HOSTS.keys() | LICENSED_INPUTS)
+                        else article_table.c.feed_text.is_(None),
                     ).values(feed_text=bindparam("article_text")),
                     available,
+                )
+            available_assets = [
+                {"article_url": row["canonical_url"], "article_assets": row["feed_assets"]}
+                for row in rows if row["feed_assets"] is not None
+            ]
+            if available_assets:
+                article_table = Article.__table__
+                db.connection().execute(
+                    update(article_table).where(
+                        article_table.c.source_id == source.id,
+                        article_table.c.canonical_url == bindparam("article_url"),
+                        article_table.c.feed_assets.is_(None),
+                    ).values(feed_assets=bindparam("article_assets")),
+                    available_assets,
                 )
         stored_source = db.get(NewsSource, source.id)
         stored_source.last_success_at = datetime.now(timezone.utc)

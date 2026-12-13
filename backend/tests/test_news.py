@@ -6,7 +6,7 @@ from sqlalchemy import delete, text
 from sqlalchemy.orm import Session
 
 from app.db import engine
-from app.feed_text import FEED_TEXT_HOSTS
+from app.feed_text import FEED_TEXT_HOSTS, publisher_feed_content
 from app.main import app
 from app.models import NewsSource
 from app.news_ingest import article_urls, run_import
@@ -90,3 +90,15 @@ def test_import_is_repeatable_and_handles_failing_sources(monkeypatch):
     finally:
         with Session(engine) as db, db.begin():
             db.execute(delete(NewsSource).where(NewsSource.slug.in_(slugs)))
+
+def test_reader_content_preserves_code_and_uses_incident_facts():
+    release = {"content": [{
+        "type": "text/html",
+        "value": "<h2>What changed</h2><p>Two\n lines of prose.</p><pre>first\n  second</pre>",
+    }]}
+    text, _ = publisher_feed_content(release, "rust", "https://blog.rust-lang.org/release/")
+    assert text == "## What changed\n\nTwo lines of prose.\n\n```\nfirst\n  second\n```"
+    feed = {"summary": "<p><small>Dec 9, 14:12 UTC</small><br><strong>Resolved</strong> - Narrative.</p>"}
+    text, _ = publisher_feed_content(feed, "cloudflare-status", "https://www.cloudflarestatus.com/incidents/example")
+    assert text == "Dec 9, 14:12 UTC — Resolved"
+    assert publisher_feed_content(feed, "cloudflare-status", "https://example.com/") == (None, None)

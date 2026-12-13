@@ -8,32 +8,39 @@ export type Article = {
   published_at: string | null;
   source: { slug: string; name: string };
   tags: Tag[];
+  preview?: string | null;
 };
 
 export type ArticlePage = { items: Article[]; page: number; has_next: boolean };
 
 const publicationDate = new Intl.DateTimeFormat(undefined, { dateStyle: "medium" });
 
-export function ArticleList({ articles, action }: { articles: Article[]; action?: (article: Article) => ReactNode }) {
+export function ArticleList({ articles, action, editorial = false, lead = false }: {
+  articles: Article[];
+  action?: (article: Article) => ReactNode;
+  editorial?: boolean;
+  lead?: boolean;
+}) {
   if (!articles.length) return null;
   return (
-    <ul className="divide-y divide-slate-200 rounded-xl border border-slate-300 bg-white">
-      {articles.map((article) => (
-        <li key={article.id} className="p-4 sm:p-5">
-          <article className="space-y-2">
-            <h3 className="wrap-break-word text-base font-semibold sm:text-lg">
-              <a className="underline decoration-slate-400 underline-offset-3" href={`/articles/${article.id}`}>{article.title}</a>
-            </h3>
-            <p className="text-sm text-slate-700">
+    <ul className={editorial ? "story-list editorial-list" : "story-list"}>
+      {articles.map((article, index) => (
+        <li key={article.id} className={lead && index === 0 ? "story-row editorial-lead" : "story-row"}>
+          <article>
+            <p className="story-meta">
               {article.source.name}
               {article.published_at && <> · <time dateTime={article.published_at}>
                 {publicationDate.format(new Date(article.published_at))}
               </time></>}
             </p>
-            {article.tags.length > 0 && <ul aria-label="Article tags" className="flex flex-wrap gap-1.5">
-              {article.tags.map((tag) => <li className="rounded-md bg-slate-100 px-2 py-1 text-sm" key={tag.id}>{tag.name}</li>)}
+            <h3 className="story-title">
+              <a href={`/articles/${article.id}`}>{article.title}</a>
+            </h3>
+            {editorial && article.preview && <p className="story-preview">{article.preview}</p>}
+            {article.tags.length > 0 && <ul aria-label="Article tags" className="story-tags">
+              {article.tags.map((tag) => <li className="story-tag" key={tag.id}>{tag.name}</li>)}
             </ul>}
-            {action?.(article)}
+            {action && <div className="story-action">{action(article)}</div>}
           </article>
         </li>
       ))}
@@ -47,11 +54,11 @@ export function Pagination({ page, hasNext, onChange, label }: {
   if (page === 1 && !hasNext) return null;
   return (
     <nav className="mt-4 flex items-center gap-3" aria-label={label}>
-      <button className="rounded border px-3 py-2 disabled:opacity-50" disabled={page === 1} onClick={() => onChange(page - 1)}>
+      <button className="ui-button" disabled={page === 1} onClick={() => onChange(page - 1)}>
         Previous
       </button>
       <span>Page {page}</span>
-      <button className="rounded border px-3 py-2 disabled:opacity-50" disabled={!hasNext} onClick={() => onChange(page + 1)}>
+      <button className="ui-button" disabled={!hasNext} onClick={() => onChange(page + 1)}>
         Next
       </button>
     </nav>
